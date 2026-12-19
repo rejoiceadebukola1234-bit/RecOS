@@ -1,0 +1,4 @@
+kernel/
+└── iso_root/
+    └── boot/
+        └── limine/
