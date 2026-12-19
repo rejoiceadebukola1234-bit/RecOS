@@ -1,0 +1,25 @@
+
+name: RecOS Native Build
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout RecOS
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -S native -B build
+
+      - name: Compile RecOS
+        run: cmake --build build --config Release
