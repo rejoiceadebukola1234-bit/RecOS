@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+
+    <title>RecOS - Personal Computing Environment</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- RecOS Boot Screen -->
+    <div id="boot-screen" class="boot-screen">
+        <h1>RecOS</h1>
+        <p>Personal Computing Environment</p>
+        <div class="loader"></div>
+        <button id="start-button">Start RecOS</button>
+    </div>
+
+    <!-- Main Desktop -->
+    <div id="desktop" class="desktop hidden">
+
+        <!-- Top System Bar -->
+        <header class="topbar">
+            <div class="brand">RecOS</div>
+            <div class="system-status">
+                <span id="system-time">09:00</span>
+                <span>Online</span>
+            </div>
+        </header>
+
+        <!-- Desktop Workspace -->
+        <main class="workspace">
+
+            <section class="welcome-panel">
+                <h1>Welcome to RecOS</h1>
+                <p>Your personal engineering computing environment.</p>
+                <p>Explore your applications and tools.</p>
+            </section>
+
+            <!-- Desktop Applications -->
+            <section class="application-grid">
+
+                <button class="app-icon" data-app="files">
+                    <span>📁</span>
+                    <small>File Manager</small>
+                </button>
+
+                <button class="app-icon" data-app="terminal">
+                    <span>⌨️</span>
+                    <small>Terminal</small>
+                </button>
+
+                <button class="app-icon" data-app="developer">
+                    <span>💻</span>
+                    <small>Developer Studio</small>
+                </button>
+
+                <button class="app-icon" data-app="engineering">
+                    <span>⚙️</span>
+                    <small>Engineering Centre</small>
+                </button>
+
+                <button class="app-icon" data-app="settings">
+                    <span>🔧</span>
+                    <small>System Settings</small>
+                </button>
+
+            </section>
+
+            <!-- Application Window -->
+            <section id="app-window" class="app-window hidden">
+                <div class="window-header">
+                    <h2 id="window-title">Application</h2>
+                    <button id="close-window">×</button>
+                </div>
+
+                <div id="window-content"></div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Taskbar -->
+        <footer class="taskbar">
+            <button id="home-button">RecOS</button>
+            <span>Personal Computing Environment</span>
+            <span id="taskbar-time"></span>
+        </footer>
+
+    </div>
+
+</body>
+</html>
