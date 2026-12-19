@@ -1,0 +1,347 @@
+
+:root {
+    --bg: #080d18;
+    --panel: #111b2d;
+    --panel-light: #1a2940;
+    --accent: #39a9ff;
+    --text: #edf5ff;
+    --muted: #92a5bd;
+    --border: rgba(150, 190, 230, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* BOOT SCREEN */
+
+.boot-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at center, #16345a, #080d18 70%);
+    text-align: center;
+}
+
+.boot-screen h1 {
+    font-size: 58px;
+    letter-spacing: 5px;
+    margin-bottom: 8px;
+    color: white;
+    text-shadow: 0 0 25px var(--accent);
+}
+
+.boot-screen p {
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.loader {
+    width: 42px;
+    height: 42px;
+    border: 3px solid #34506e;
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    margin: 28px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+#start-button {
+    padding: 14px 30px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    background: var(--accent);
+    color: #06101e;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* DESKTOP */
+
+.desktop {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 75% 15%, #17365c 0%, transparent 45%),
+        linear-gradient(135deg, #080d18, #101c30);
+}
+
+.topbar {
+    height: 62px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8, 13, 24, 0.8);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--accent);
+}
+
+.system-status {
+    display: flex;
+    gap: 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.workspace {
+    padding: 45px 30px 100px;
+}
+
+.welcome-panel {
+    max-width: 650px;
+    margin-bottom: 45px;
+}
+
+.welcome-panel h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    margin-bottom: 12px;
+}
+
+.welcome-panel p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* APPLICATION ICONS */
+
+.application-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 145px));
+    gap: 18px;
+}
+
+.app-icon {
+    min-height: 120px;
+    padding: 15px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--text);
+    background: rgba(26, 41, 64, 0.75);
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.app-icon span {
+    font-size: 35px;
+}
+
+.app-icon small {
+    font-size: 12px;
+}
+
+.app-icon:hover {
+    background: #203957;
+    border-color: var(--accent);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px #0006;
+}
+
+/* APPLICATION WINDOWS */
+
+.app-window {
+    position: fixed;
+    z-index: 20;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(680px, calc(100% - 28px));
+    max-height: 75vh;
+    overflow: auto;
+    background: #111b2d;
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    box-shadow: 0 20px 70px #000b;
+}
+
+.window-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: #1a2940;
+    border-bottom: 1px solid var(--border);
+}
+
+.window-header h2 {
+    font-size: 17px;
+}
+
+#close-window {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    background: #b9364c;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#window-content {
+    padding: 22px;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* TASKBAR */
+
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    background: rgba(8, 13, 24, 0.92);
+    backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#home-button {
+    background: var(--accent);
+    color: #06101e;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* APP COMPONENTS */
+
+.app-card {
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--panel-light);
+}
+
+.action-button {
+    border: none;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: #06101e;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.terminal-output {
+    min-height: 100px;
+    padding: 12px;
+    background: #050a12;
+    color: #66e5a0;
+    white-space: pre-wrap;
+    font-family: monospace;
+    border-radius: 8px;
+}
+
+.terminal-input,
+.code-editor {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    background: #050a12;
+    color: #e5f1ff;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-family: monospace;
+}
+
+.code-editor {
+    min-height: 190px;
+    resize: vertical;
+}
+
+.sensor-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #55c8ff;
+}
+
+/* LIGHT THEME */
+
+body.light-mode {
+    --bg: #eaf1fa;
+    --panel: #ffffff;
+    --panel-light: #dce8f5;
+    --text: #14233a;
+    --muted: #52647a;
+    --border: rgba(30, 60, 100, 0.2);
+    background: var(--bg);
+    color: var(--text);
+}
+
+.light-mode .desktop {
+    background: linear-gradient(135deg, #eaf1fa, #d6e7f8);
+}
+
+.light-mode .topbar,
+.light-mode .taskbar {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.light-mode .app-window {
+    background: white;
+}
+
+.light-mode .window-header {
+    background: #e1ebf7;
+}
+
+@media (max-width: 600px) {
+    .workspace {
+        padding: 32px 16px 95px;
+    }
+
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .application-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .taskbar {
+        padding: 0 14px;
+    }
+}
